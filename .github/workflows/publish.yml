@@ -1,0 +1,143 @@
+name: Publish to CPAN
+
+# Uploads the distribution to PAUSE (CPAN). Runs when a GitHub release is published, or manually for an
+# existing tag to re-run a failed upload. Skips versions MetaCPAN already has, and skips with a notice while
+# the PAUSE_USER / PAUSE_PASSWORD secrets are not configured.
+# Copied from dev/public-sdk-pipelines github-workflows/perl/publish.yml: change it there.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to publish, e.g. 4.5.0"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # bash -eo pipefail: a failing command in a pipe fails the step
+
+concurrency:
+  group: publish-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+env:
+  # The CPAN distribution name, the only place it is set. It must not clash with the 2017 "ElasticEmail" dist.
+  DIST_NAME: WebService-ElasticEmail-V4
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Check the tag
+        run: |
+          if ! [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::'$TAG' is not a release tag (expected e.g. 4.5.0)"
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Check the tag matches VERSION
+        run: |
+          version="${TAG#v}"
+          file_version="$(tr -d '[:space:]' < VERSION)"
+          if [ "$file_version" != "$version" ]; then
+            echo "::error::VERSION says $file_version, the tag is $TAG"
+            exit 1
+          fi
+          echo "PKG_VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Check credentials and MetaCPAN
+        id: cpan
+        env:
+          PAUSE_USER: ${{ secrets.PAUSE_USER }}
+        run: |
+          if [ -z "$PAUSE_USER" ]; then
+            echo "::notice::PAUSE_USER is not configured in environment 'release': CPAN upload skipped"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          author="$(printf '%s' "$PAUSE_USER" | tr '[:lower:]' '[:upper:]')"
+          # MetaCPAN answers 200 either way: {"release": {...}} when the release exists, {"release": null} when not.
+          # A failed request fails the step (pipefail) rather than uploading blind.
+          found="$(curl -sSf "https://fastapi.metacpan.org/v1/release/$author/$DIST_NAME-$PKG_VERSION" \
+            | jq -r '.release != null')"
+          if [ "$found" = true ]; then
+            echo "::notice::$DIST_NAME-$PKG_VERSION is already on CPAN, nothing to upload"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build the distribution
+        if: steps.cpan.outputs.publish == 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q cpanminus
+          cpanm -q --notest --local-lib "$HOME/perl5" CPAN::Uploader
+          # The repo has no Makefile.PL: the SDK is generated, so the dist metadata lives here.
+          cat > Makefile.PL <<'PERL'
+          use strict;
+          use warnings;
+          use ExtUtils::MakeMaker;
+
+          # cpanfile: "requires 'Module', 'version range';". META.json gets the full range, PREREQ_PM the minimum.
+          my (%range, %min);
+          sub requires {
+              my ($module, $spec) = @_;
+              $spec = '0' unless defined $spec;
+              $range{$module} = $spec;
+              $min{$module} = $spec =~ /^\s*(?:>=\s*)?([0-9][0-9._]*)\s*(?:,|$)/ ? $1 : 0;
+          }
+          do './cpanfile';
+          die "cpanfile: $@" if $@;
+
+          my $repo = 'https://github.com/ElasticEmail/elasticemail-perl';
+          WriteMakefile(
+              NAME             => 'ElasticEmail::ApiClient',
+              DISTNAME         => $ENV{DIST_NAME},
+              VERSION          => $ENV{PKG_VERSION},
+              ABSTRACT         => 'Perl client for the Elastic Email REST API v4',
+              AUTHOR           => 'Elastic Email <contact@elasticemail.com>',
+              LICENSE          => 'mit',
+              MIN_PERL_VERSION => '5.010',
+              PREREQ_PM        => \%min,
+              META_MERGE       => {
+                  'meta-spec' => { version => 2 },
+                  prereqs     => { runtime => { requires => \%range } },
+                  resources   => {
+                      homepage   => 'https://elasticemail.com/email-api',
+                      repository => { type => 'git', url => "$repo.git", web => $repo },
+                      bugtracker => { web => "$repo/issues" },
+                  },
+                  no_index => { directory => [qw(t examples docs bin)] },
+              },
+          );
+          PERL
+          printf '%s\n' '#!include_default' '^\.github/' '^\.openapi-generator' '^\.gitignore$' > MANIFEST.SKIP
+          perl Makefile.PL
+          make manifest
+          make dist
+          ls -l "$DIST_NAME-$PKG_VERSION.tar.gz"
+
+      - name: Upload to PAUSE
+        if: steps.cpan.outputs.publish == 'true'
+        env:
+          PAUSE_USER: ${{ secrets.PAUSE_USER }}
+          PAUSE_PASSWORD: ${{ secrets.PAUSE_PASSWORD }}
+        run: |
+          # credentials in ~/.pause rather than on the command line
+          umask 077
+          printf 'user %s\npassword %s\n' "$PAUSE_USER" "$PAUSE_PASSWORD" > "$HOME/.pause"
+          PERL5LIB="$HOME/perl5/lib/perl5" "$HOME/perl5/bin/cpan-upload" "$DIST_NAME-$PKG_VERSION.tar.gz"
+          rm -f "$HOME/.pause"
