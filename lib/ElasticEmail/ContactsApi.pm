@@ -571,7 +571,7 @@ sub contacts_get {
 #
 # @param string $list_name Name of an existing list to add these contacts to (optional)
 # @param string $encoding_name In what encoding the file is uploaded (optional)
-# @param string $file_url Optional url of csv to import (optional)
+# @param string $file_url Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. (optional)
 # @param string $file  (optional)
 {
     my $params = {
@@ -587,7 +587,7 @@ sub contacts_get {
     },
     'file_url' => {
         data_type => 'string',
-        description => 'Optional url of csv to import',
+        description => 'Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one.',
         required => '0',
     },
     'file' => {
