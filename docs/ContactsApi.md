@@ -408,7 +408,7 @@ my $api_instance = ElasticEmail::ContactsApi->new(
 
 my $list_name = "list_name_example"; # string | Name of an existing list to add these contacts to
 my $encoding_name = "encoding_name_example"; # string | In what encoding the file is uploaded
-my $file_url = "file_url_example"; # string | Optional url of csv to import
+my $file_url = "file_url_example"; # string | Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one.
 my $file = "/path/to/file"; # string | 
 
 eval {
@@ -425,7 +425,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **list_name** | **string**| Name of an existing list to add these contacts to | [optional] 
  **encoding_name** | **string**| In what encoding the file is uploaded | [optional] 
- **file_url** | **string**| Optional url of csv to import | [optional] 
+ **file_url** | **string**| Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. | [optional] 
  **file** | **string****string**|  | [optional] 
 
 ### Return type

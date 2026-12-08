@@ -290,13 +290,15 @@ This repository also includes Perl snippets in [`examples/functions`](examples/f
 ## API reference
 
 <!-- BEGIN GENERATED:api-reference -->
-All URIs are relative to `https://api.elasticemail.com/v4`. The SDK covers **115 endpoints** across 16 API classes: `CampaignsApi`, `ContactsApi`, `DomainsApi`, `EmailsApi`, `EventsApi`, `FilesApi`, `InboundRouteApi`, `ListsApi`, `SecurityApi`, `SegmentsApi`, `StatisticsApi`, `SubAccountsApi`, `SuppressionsApi`, `TemplatesApi`, `VerificationsApi` and `WebhookApi`. Each class lives in the `ElasticEmail::` namespace (e.g. `ElasticEmail::EmailsApi`).
+All URIs are relative to `https://api.elasticemail.com/v4`. The SDK covers **117 endpoints** across 18 API classes: `AccountApi`, `AccountsApi`, `CampaignsApi`, `ContactsApi`, `DomainsApi`, `EmailsApi`, `EventsApi`, `FilesApi`, `InboundRouteApi`, `ListsApi`, `SecurityApi`, `SegmentsApi`, `StatisticsApi`, `SubAccountsApi`, `SuppressionsApi`, `TemplatesApi`, `VerificationsApi` and `WebhookApi`. Each class lives in the `ElasticEmail::` namespace (e.g. `ElasticEmail::EmailsApi`).
 
 <details>
 <summary><strong>Show all endpoints</strong></summary>
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*AccountApi* | [**account_get**](docs/AccountApi.md#account_get) | **GET** /account | Load Account
+*AccountsApi* | [**accounts_get**](docs/AccountsApi.md#accounts_get) | **GET** /accounts | Load Available Accounts
 *CampaignsApi* | [**campaigns_automation_by_name_trigger_post**](docs/CampaignsApi.md#campaigns_automation_by_name_trigger_post) | **POST** /campaigns/automation/{name}/trigger | Trigger Automation for Contact
 *CampaignsApi* | [**campaigns_by_name_delete**](docs/CampaignsApi.md#campaigns_by_name_delete) | **DELETE** /campaigns/{name} | Delete Campaign
 *CampaignsApi* | [**campaigns_by_name_get**](docs/CampaignsApi.md#campaigns_by_name_get) | **GET** /campaigns/{name} | Load Campaign
@@ -420,14 +422,18 @@ Class | Method | HTTP request | Description
 
 <!-- BEGIN GENERATED:models -->
 <details>
-<summary><strong>Show all 99 models</strong></summary>
+<summary><strong>Show all 108 models</strong></summary>
 
 - [ElasticEmail::Object::AccessLevel](docs/AccessLevel.md)
+- [ElasticEmail::Object::Account](docs/Account.md)
 - [ElasticEmail::Object::AccountStatusEnum](docs/AccountStatusEnum.md)
+- [ElasticEmail::Object::AccountSummary](docs/AccountSummary.md)
 - [ElasticEmail::Object::ApiKey](docs/ApiKey.md)
 - [ElasticEmail::Object::ApiKeyPayload](docs/ApiKeyPayload.md)
+- [ElasticEmail::Object::BillingDetails](docs/BillingDetails.md)
 - [ElasticEmail::Object::BodyContentType](docs/BodyContentType.md)
 - [ElasticEmail::Object::BodyPart](docs/BodyPart.md)
+- [ElasticEmail::Object::BrandingDetails](docs/BrandingDetails.md)
 - [ElasticEmail::Object::Campaign](docs/Campaign.md)
 - [ElasticEmail::Object::CampaignOptions](docs/CampaignOptions.md)
 - [ElasticEmail::Object::CampaignRecipient](docs/CampaignRecipient.md)
@@ -472,9 +478,11 @@ Class | Method | HTTP request | Description
 - [ElasticEmail::Object::ExportFileFormats](docs/ExportFileFormats.md)
 - [ElasticEmail::Object::ExportLink](docs/ExportLink.md)
 - [ElasticEmail::Object::ExportStatus](docs/ExportStatus.md)
+- [ElasticEmail::Object::FeatureDetails](docs/FeatureDetails.md)
 - [ElasticEmail::Object::FileInfo](docs/FileInfo.md)
 - [ElasticEmail::Object::FilePayload](docs/FilePayload.md)
 - [ElasticEmail::Object::FileUploadResult](docs/FileUploadResult.md)
+- [ElasticEmail::Object::IdentityDetails](docs/IdentityDetails.md)
 - [ElasticEmail::Object::InboundPayload](docs/InboundPayload.md)
 - [ElasticEmail::Object::InboundRoute](docs/InboundRoute.md)
 - [ElasticEmail::Object::InboundRouteActionType](docs/InboundRouteActionType.md)
@@ -490,9 +498,11 @@ Class | Method | HTTP request | Description
 - [ElasticEmail::Object::NewApiKey](docs/NewApiKey.md)
 - [ElasticEmail::Object::NewSmtpCredentials](docs/NewSmtpCredentials.md)
 - [ElasticEmail::Object::Options](docs/Options.md)
+- [ElasticEmail::Object::ProfileDetails](docs/ProfileDetails.md)
 - [ElasticEmail::Object::RecipientEvent](docs/RecipientEvent.md)
 - [ElasticEmail::Object::Segment](docs/Segment.md)
 - [ElasticEmail::Object::SegmentPayload](docs/SegmentPayload.md)
+- [ElasticEmail::Object::SendingDetails](docs/SendingDetails.md)
 - [ElasticEmail::Object::SmtpCredentials](docs/SmtpCredentials.md)
 - [ElasticEmail::Object::SmtpCredentialsPayload](docs/SmtpCredentialsPayload.md)
 - [ElasticEmail::Object::SortOrderItem](docs/SortOrderItem.md)
@@ -513,6 +523,7 @@ Class | Method | HTTP request | Description
 - [ElasticEmail::Object::TrackingType](docs/TrackingType.md)
 - [ElasticEmail::Object::TrackingValidationStatus](docs/TrackingValidationStatus.md)
 - [ElasticEmail::Object::TransactionalRecipient](docs/TransactionalRecipient.md)
+- [ElasticEmail::Object::UsageDetails](docs/UsageDetails.md)
 - [ElasticEmail::Object::Utm](docs/Utm.md)
 - [ElasticEmail::Object::VerificationFileResult](docs/VerificationFileResult.md)
 - [ElasticEmail::Object::VerificationFileResultDetails](docs/VerificationFileResultDetails.md)
@@ -542,8 +553,8 @@ The SDK follows the Elastic Email API v4. Versions and release notes are listed 
 <summary>Build details</summary>
 
 - API version: 4.0.0
-- SDK version: 4.4.0
-- Generator version: 7.11.0
+- SDK version: 4.5.0
+- Generator version: 7.27.0
 - Build package: `org.openapitools.codegen.languages.PerlClientCodegen`
 
 </details>
