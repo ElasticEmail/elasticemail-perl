@@ -598,7 +598,7 @@ The SDK follows the Elastic Email API v4. Versions and release notes are listed 
 <summary>Build details</summary>
 
 - API version: 4.0.0
-- SDK version: 4.5.1
+- SDK version: 4.5.2
 - Generator version: 7.27.0
 - Build package: `org.openapitools.codegen.languages.PerlClientCodegen`
 
