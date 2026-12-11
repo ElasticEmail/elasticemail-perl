@@ -257,14 +257,3 @@ lib/ElasticEmail/SuppressionsApi.pm
 lib/ElasticEmail/TemplatesApi.pm
 lib/ElasticEmail/VerificationsApi.pm
 lib/ElasticEmail/WebhookApi.pm
-t/AccountApiTest.t
-t/AccountSummaryTest.t
-t/AccountTest.t
-t/AccountsApiTest.t
-t/BillingDetailsTest.t
-t/BrandingDetailsTest.t
-t/FeatureDetailsTest.t
-t/IdentityDetailsTest.t
-t/ProfileDetailsTest.t
-t/SendingDetailsTest.t
-t/UsageDetailsTest.t

@@ -26,7 +26,7 @@ use utf8;
 use Log::Any qw($log);
 use Carp;
 
-use constant VERSION => '4.5.0';
+use constant VERSION => '4.5.1';
 
 =head1 Name
 
@@ -46,7 +46,7 @@ default: 180
 
 String. custom UserAgent header
 
-default: OpenAPI-Generator/4.5.0/perl
+default: OpenAPI-Generator/4.5.1/perl
 
 =item api_key: (optional)
 

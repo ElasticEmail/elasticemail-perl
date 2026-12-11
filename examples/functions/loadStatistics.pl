@@ -1,6 +1,4 @@
-use Data::Dumper;
 use ElasticEmail::StatisticsApi;
-use Date::Parse;
 use DateTime;
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::StatisticsApi->new(
@@ -11,12 +9,18 @@ my $api_instance = ElasticEmail::StatisticsApi->new(
     #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
 );
 
-my $from = DateTime->from_epoch(epoch => str2time('2021-02-01T11:00:00')); # DateTime | Starting date for search in YYYY-MM-DDThh:mm:ss format.
-my $to = DateTime->from_epoch(epoch => str2time('2022-03-01T11:00:00')); # DateTime | Ending date for search in YYYY-MM-DDThh:mm:ss format.
+my $from = DateTime->new(year => 2026, month => 11, day => 1); # DateTime | Starting date for search.
+my $to = DateTime->new(year => 2026, month => 11, day => 30); # DateTime | Ending date for search. Optional.
 
 eval {
     my $result = $api_instance->statistics_get(from => $from, to => $to);
-    print Dumper($result);
+    print "Statistics from 2026-11-01 to 2026-11-30\n";
+    print "Recipients: ", $result->recipients, "\n";
+    print "Delivered: ", $result->delivered, "\n";
+    print "Opened: ", $result->opened, "\n";
+    print "Clicked: ", $result->clicked, "\n";
+    print "Bounced: ", $result->bounced, "\n";
+    print "Unsubscribed: ", $result->unsubscribed, "\n";
 };
 if ($@) {
     warn "Exception when calling StatisticsApi->statistics_get: $@\n";
