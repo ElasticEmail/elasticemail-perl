@@ -110,7 +110,6 @@ my $result = $api_instance->emails_transactional_post(email_transactional_messag
 
 ## The whole code to copy and paste:
 ```perl
-use Data::Dumper;
 use ElasticEmail::EmailsApi;
 use ElasticEmail::Object::TransactionalRecipient;
 use ElasticEmail::Object::EmailTransactionalMessageData;
@@ -169,7 +168,8 @@ my $idempotency_key = sprintf '%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%
 
 eval {
     my $result = $api_instance->emails_transactional_post(email_transactional_message_data => $email_transactional_message_data, idempotency_key => $idempotency_key);
-    printf "TransactionID: %s  Idempotency-Key: %s\n", $result->transaction_id, $idempotency_key;
+    print "Email sent. TransactionID: ", $result->transaction_id, "\n";
+    print "Idempotency-Key: $idempotency_key\n";
 };
 if ($@) {
     warn "Exception when calling EmailsApi->emails_transactional_post: $@\n";
