@@ -107,7 +107,7 @@ jobs:
               NAME             => 'ElasticEmail::ApiClient',
               DISTNAME         => $ENV{DIST_NAME},
               VERSION          => $ENV{PKG_VERSION},
-              ABSTRACT         => 'Perl client for the Elastic Email REST API v4',
+              ABSTRACT         => 'Perl client for the Elastic Email REST API v5',
               AUTHOR           => 'Elastic Email <contact@elasticemail.com>',
               LICENSE          => 'mit',
               MIN_PERL_VERSION => '5.010',
