@@ -28,9 +28,9 @@ Load libraries using below line:
 
 ```perl
 use ElasticEmail::CampaignsApi;
-use ElasticEmail::Object::Campaign;
-use ElasticEmail::Object::CampaignRecipient;
-use ElasticEmail::Object::CampaignTemplate;
+use ElasticEmail::Object::CampaignToSave;
+use ElasticEmail::Object::CampaignRecipients;
+use ElasticEmail::Object::CampaignContent;
 use ElasticEmail::Object::CampaignOptions;
 ```
 
@@ -39,12 +39,11 @@ Read your API key from the `ELASTICEMAIL_API_KEY` environment variable (remember
 ```perl
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::CampaignsApi->new(
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
 );
 ```
 
-Create a whole campaign object that you want to put in place of a current version:
-- Name: defines campaign name by which you can identify it later
+Create a whole campaign object that you want to put in place of a current version. A campaign can't be renamed, so leave `Name` out (or set it to the name you update):
 - Recipients: define your audience
 - Conent: define your message details
 - Status: define status in which campaign should be created
@@ -52,22 +51,22 @@ Create a whole campaign object that you want to put in place of a current versio
 Send will be triggered immediately or postponed, depending on given options. 
 If we define `Status` as `Draft`, it will be postponed and campaign will be added to drafts.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/campaignsByNamePut
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/campaigns/update-campaign
 
 ```perl
 my $name = "campaign name"; # string | Name of Campaign to update
-my $campaign = ElasticEmail::Object::Campaign->new(); # Campaign | JSON representation of a campaign
-$campaign->name('new campaign name');
+my $campaign = ElasticEmail::Object::CampaignToSave->new(); # CampaignToSave | JSON representation of a campaign
+$campaign->status('Draft');
 
-my $recipient = ElasticEmail::Object::CampaignRecipient->new();
-@array = ("recipient list name 1", "recipient list name 2");
-$recipient->list_names(@array);
+my $recipient = ElasticEmail::Object::CampaignRecipients->new();
+my @array = ("recipient list name 1", "recipient list name 2");
+$recipient->list_names(\@array);
 
 $campaign->recipients($recipient);
 
 my $options = ElasticEmail::Object::CampaignOptions->new();
 
-my $template = ElasticEmail::Object::CampaignTemplate->new();
+my $template = ElasticEmail::Object::CampaignContent->new();
 
 $template->template_name('template name');
 $template->reply_to('test@domain.com');
@@ -78,10 +77,10 @@ $campaign->options($options);
 $campaign->content([$template]);
 ```
 
-And finally, call `campaigns_by_name_put` method from the API to update a campaign: 
+And finally, call `campaigns_by_campaignname_put` method from the API to update a campaign: 
 
 ```perl
-my $result = $api_instance->campaigns_by_name_put(name => $name, campaign => $campaign);
+my $result = $api_instance->campaigns_by_campaignname_put(campaign_name => $name, campaign_to_save => $campaign);
 ```
 
 
@@ -89,32 +88,32 @@ my $result = $api_instance->campaigns_by_name_put(name => $name, campaign => $ca
 ````perl
 use Data::Dumper;
 use ElasticEmail::CampaignsApi;
-use ElasticEmail::Object::Campaign;
-use ElasticEmail::Object::CampaignRecipient;
-use ElasticEmail::Object::CampaignTemplate;
+use ElasticEmail::Object::CampaignToSave;
+use ElasticEmail::Object::CampaignRecipients;
+use ElasticEmail::Object::CampaignContent;
 use ElasticEmail::Object::CampaignOptions;
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::CampaignsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
 my $name = "campaign name"; # string | Name of Campaign to update
-my $campaign = ElasticEmail::Object::Campaign->new(); # Campaign | JSON representation of a campaign
-$campaign->name('new campaign name');
+my $campaign = ElasticEmail::Object::CampaignToSave->new(); # CampaignToSave | JSON representation of a campaign
+$campaign->status('Draft');
 
-my $recipient = ElasticEmail::Object::CampaignRecipient->new();
-@array = ("recipient list name 1", "recipient list name 2");
-$recipient->list_names(@array);
+my $recipient = ElasticEmail::Object::CampaignRecipients->new();
+my @array = ("recipient list name 1", "recipient list name 2");
+$recipient->list_names(\@array);
 
 $campaign->recipients($recipient);
 
 my $options = ElasticEmail::Object::CampaignOptions->new();
 
-my $template = ElasticEmail::Object::CampaignTemplate->new();
+my $template = ElasticEmail::Object::CampaignContent->new();
 
 $template->template_name('template name');
 $template->reply_to('test@domain.com');
@@ -125,11 +124,11 @@ $campaign->options($options);
 $campaign->content([$template]);
 
 eval {
-    my $result = $api_instance->campaigns_by_name_put(name => $name, campaign => $campaign);
+    my $result = $api_instance->campaigns_by_campaignname_put(campaign_name => $name, campaign_to_save => $campaign);
     print Dumper($result);
 };
 if ($@) {
-    warn "Exception when calling CampaignsApi->campaigns_by_name_put: $@\n";
+    warn "Exception when calling CampaignsApi->campaigns_by_campaignname_put: $@\n";
 }
 ```
 

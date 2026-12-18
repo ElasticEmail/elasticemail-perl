@@ -35,11 +35,11 @@ Read your API key from the `ELASTICEMAIL_API_KEY` environment variable (remember
 ```perl
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::CampaignsApi->new(
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
 );
 ```
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/campaignsByNameGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/campaigns/load-campaign
 
 The only thing you need to specify is a campaign name:
 
@@ -47,10 +47,10 @@ The only thing you need to specify is a campaign name:
 my $name = 'hello campaign'; # string | Name of Campaign to get
 ```
 
-And finally, call `campaigns_by_name_get` method from the API to get the campaign:
+And finally, call `campaigns_by_campaignname_get` method from the API to get the campaign:
 
 ```perl
-my $result = $api_instance->campaigns_by_name_get(name => $name);
+my $result = $api_instance->campaigns_by_campaignname_get(campaign_name => $name);
 ```
 
 ## The whole code to copy and paste:
@@ -61,19 +61,19 @@ my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY en
 my $api_instance = ElasticEmail::CampaignsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
 my $name = 'hello campaign'; # string | Name of Campaign to get
 
 eval {
-    my $result = $api_instance->campaigns_by_name_get(name => $name);
+    my $result = $api_instance->campaigns_by_campaignname_get(campaign_name => $name);
     print Dumper($result);
 };
 if ($@) {
-    warn "Exception when calling CampaignsApi->campaigns_by_name_get: $@\n";
+    warn "Exception when calling CampaignsApi->campaigns_by_campaignname_get: $@\n";
 }
 ```
 

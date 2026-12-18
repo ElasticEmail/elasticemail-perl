@@ -5,23 +5,23 @@
 use ElasticEmail::Object::StatisticsApi;
 ```
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**statistics_campaigns_by_name_get**](StatisticsApi.md#statistics_campaigns_by_name_get) | **GET** /statistics/campaigns/{name} | Load Campaign Stats
-[**statistics_campaigns_get**](StatisticsApi.md#statistics_campaigns_get) | **GET** /statistics/campaigns | Load Campaigns Stats
-[**statistics_channels_by_name_get**](StatisticsApi.md#statistics_channels_by_name_get) | **GET** /statistics/channels/{name} | Load Channel Stats
-[**statistics_channels_get**](StatisticsApi.md#statistics_channels_get) | **GET** /statistics/channels | Load Channels Stats
-[**statistics_get**](StatisticsApi.md#statistics_get) | **GET** /statistics | Load Statistics
+[**statistics_campaigns_by_name_get**](StatisticsApi.md#statistics_campaigns_by_name_get) | **GET** /statistics/campaigns/{name} | Load Campaign Statistics
+[**statistics_campaigns_get**](StatisticsApi.md#statistics_campaigns_get) | **GET** /statistics/campaigns | List Campaign Statistics
+[**statistics_channels_by_name_get**](StatisticsApi.md#statistics_channels_by_name_get) | **GET** /statistics/channels/{name} | Load Channel Statistics
+[**statistics_channels_get**](StatisticsApi.md#statistics_channels_get) | **GET** /statistics/channels | List Channel Statistics
+[**statistics_get**](StatisticsApi.md#statistics_get) | **GET** /statistics | Load Account Statistics
 
 
 # **statistics_campaigns_by_name_get**
-> ChannelLogStatusSummary statistics_campaigns_by_name_get(name => $name)
+> ChannelStatisticsSummaryApi5Envelope statistics_campaigns_by_name_get(name => $name, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
 
-Load Campaign Stats
+Load Campaign Statistics
 
-Retrieve stats of an existing campaign. Required Access Level: ViewChannels
+Returns delivery and engagement totals for one campaign. Required Access Level: ViewChannels
 
 ### Example
 ```perl
@@ -30,15 +30,16 @@ use ElasticEmail::StatisticsApi;
 my $api_instance = ElasticEmail::StatisticsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => 'YOUR_API_KEY'},
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $name = "name_example"; # string | The name of the campaign to get.
+my $name = "name_example"; # string | Name of the campaign to retrieve.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 
 eval {
-    my $result = $api_instance->statistics_campaigns_by_name_get(name => $name);
+    my $result = $api_instance->statistics_campaigns_by_name_get(name => $name, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
     print Dumper($result);
 };
 if ($@) {
@@ -50,11 +51,12 @@ if ($@) {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string**| The name of the campaign to get. | 
+ **name** | **string**| Name of the campaign to retrieve. | 
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**ChannelLogStatusSummary**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryApi5Envelope**](ChannelStatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -63,16 +65,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **statistics_campaigns_get**
-> ARRAY[ChannelLogStatusSummary] statistics_campaigns_get(limit => $limit, offset => $offset)
+> ChannelStatisticsSummaryListApi5Envelope statistics_campaigns_get(limit => $limit, offset => $offset, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
 
-Load Campaigns Stats
+List Campaign Statistics
 
-Returns a list of your Campaigns' stats. Required Access Level: ViewChannels
+Returns statistics for the account's campaigns. Follow the page.next operation when page.has_more is true. Required Access Level: ViewChannels
 
 ### Example
 ```perl
@@ -81,16 +83,17 @@ use ElasticEmail::StatisticsApi;
 my $api_instance = ElasticEmail::StatisticsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => 'YOUR_API_KEY'},
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $limit = 100; # int | Maximum number of returned items.
-my $offset = 20; # int | How many items should be returned ahead.
+my $limit = 50; # int | How many campaign statistics to return.
+my $offset = 0; # int | How many campaign statistics to skip.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 
 eval {
-    my $result = $api_instance->statistics_campaigns_get(limit => $limit, offset => $offset);
+    my $result = $api_instance->statistics_campaigns_get(limit => $limit, offset => $offset, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
     print Dumper($result);
 };
 if ($@) {
@@ -102,12 +105,13 @@ if ($@) {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int**| Maximum number of returned items. | [optional] 
- **offset** | **int**| How many items should be returned ahead. | [optional] 
+ **limit** | **int**| How many campaign statistics to return. | [optional] [default to 50]
+ **offset** | **int**| How many campaign statistics to skip. | [optional] [default to 0]
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**ARRAY[ChannelLogStatusSummary]**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryListApi5Envelope**](ChannelStatisticsSummaryListApi5Envelope.md)
 
 ### Authorization
 
@@ -116,16 +120,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **statistics_channels_by_name_get**
-> ChannelLogStatusSummary statistics_channels_by_name_get(name => $name)
+> ChannelStatisticsSummaryApi5Envelope statistics_channels_by_name_get(name => $name, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
 
-Load Channel Stats
+Load Channel Statistics
 
-Retrieve an existing channel stats. Required Access Level: ViewChannels
+Returns delivery and engagement totals for one named channel. Required Access Level: ViewChannels
 
 ### Example
 ```perl
@@ -134,15 +138,16 @@ use ElasticEmail::StatisticsApi;
 my $api_instance = ElasticEmail::StatisticsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => 'YOUR_API_KEY'},
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $name = "name_example"; # string | The name of the channel to get.
+my $name = "name_example"; # string | Name of the channel to retrieve.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 
 eval {
-    my $result = $api_instance->statistics_channels_by_name_get(name => $name);
+    my $result = $api_instance->statistics_channels_by_name_get(name => $name, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
     print Dumper($result);
 };
 if ($@) {
@@ -154,11 +159,12 @@ if ($@) {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string**| The name of the channel to get. | 
+ **name** | **string**| Name of the channel to retrieve. | 
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**ChannelLogStatusSummary**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryApi5Envelope**](ChannelStatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -167,16 +173,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **statistics_channels_get**
-> ARRAY[ChannelLogStatusSummary] statistics_channels_get(limit => $limit, offset => $offset)
+> ChannelStatisticsSummaryListApi5Envelope statistics_channels_get(limit => $limit, offset => $offset, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
 
-Load Channels Stats
+List Channel Statistics
 
-Returns a list of your Channels' stats. Required Access Level: ViewChannels
+Returns statistics for the account's active non-campaign channels. Follow the page.next operation when page.has_more is true. Required Access Level: ViewChannels
 
 ### Example
 ```perl
@@ -185,16 +191,17 @@ use ElasticEmail::StatisticsApi;
 my $api_instance = ElasticEmail::StatisticsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => 'YOUR_API_KEY'},
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $limit = 100; # int | Maximum number of returned items.
-my $offset = 20; # int | How many items should be returned ahead.
+my $limit = 50; # int | How many channel statistics to return.
+my $offset = 0; # int | How many channel statistics to skip.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 
 eval {
-    my $result = $api_instance->statistics_channels_get(limit => $limit, offset => $offset);
+    my $result = $api_instance->statistics_channels_get(limit => $limit, offset => $offset, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
     print Dumper($result);
 };
 if ($@) {
@@ -206,12 +213,13 @@ if ($@) {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int**| Maximum number of returned items. | [optional] 
- **offset** | **int**| How many items should be returned ahead. | [optional] 
+ **limit** | **int**| How many channel statistics to return. | [optional] [default to 50]
+ **offset** | **int**| How many channel statistics to skip. | [optional] [default to 0]
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**ARRAY[ChannelLogStatusSummary]**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryListApi5Envelope**](ChannelStatisticsSummaryListApi5Envelope.md)
 
 ### Authorization
 
@@ -220,16 +228,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **statistics_get**
-> LogStatusSummary statistics_get(from => $from, to => $to)
+> StatisticsSummaryApi5Envelope statistics_get(from => $from, to => $to, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
 
-Load Statistics
+Load Account Statistics
 
-Returns basic statistics. Required Access Level: ViewReports
+Returns aggregate account statistics for whole UTC calendar days from from through to, inclusive. When to is omitted, the range ends on the current UTC day. Required Access Level: ViewReports
 
 ### Example
 ```perl
@@ -238,16 +246,17 @@ use ElasticEmail::StatisticsApi;
 my $api_instance = ElasticEmail::StatisticsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => 'YOUR_API_KEY'},
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $from = DateTime->from_epoch(epoch => str2time('null')); # DATE_TIME | Starting date for search in YYYY-MM-DDThh:mm:ss format.
-my $to = DateTime->from_epoch(epoch => str2time('null')); # DATE_TIME | Ending date for search in YYYY-MM-DDThh:mm:ss format.
+my $from = DateTime->from_epoch(epoch => str2time('null')); # DATE_TIME | UTC date and time. Its UTC calendar day is included as the first day in the range.
+my $to = DateTime->from_epoch(epoch => str2time('null')); # DATE_TIME | Optional UTC date and time. Its UTC calendar day is included as the last day in the range; it must be later than from.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 
 eval {
-    my $result = $api_instance->statistics_get(from => $from, to => $to);
+    my $result = $api_instance->statistics_get(from => $from, to => $to, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
     print Dumper($result);
 };
 if ($@) {
@@ -259,12 +268,13 @@ if ($@) {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **from** | **DATE_TIME**| Starting date for search in YYYY-MM-DDThh:mm:ss format. | 
- **to** | **DATE_TIME**| Ending date for search in YYYY-MM-DDThh:mm:ss format. | [optional] 
+ **from** | **DATE_TIME**| UTC date and time. Its UTC calendar day is included as the first day in the range. | 
+ **to** | **DATE_TIME**| Optional UTC date and time. Its UTC calendar day is included as the last day in the range; it must be later than from. | [optional] 
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**LogStatusSummary**](LogStatusSummary.md)
+[**StatisticsSummaryApi5Envelope**](StatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -273,7 +283,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

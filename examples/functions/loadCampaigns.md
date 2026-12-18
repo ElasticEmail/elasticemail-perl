@@ -35,14 +35,14 @@ Read your API key from the `ELASTICEMAIL_API_KEY` environment variable (remember
 ```perl
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::CampaignsApi->new(
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
 );
 ```
 
 
 The only thing you need to specify is a campaign name
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/campaignsGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/campaigns/list-campaigns
 
 You can add search, offset and limit parameters.
 
@@ -66,9 +66,9 @@ my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY en
 my $api_instance = ElasticEmail::CampaignsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
 my $search = ""; # string | Text fragment used for searching in Campaign name (using the 'contains' rule)

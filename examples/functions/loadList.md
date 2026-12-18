@@ -35,22 +35,22 @@ Read your API key from the `ELASTICEMAIL_API_KEY` environment variable (remember
 ```perl
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::ListsApi->new(
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
 );
 ```
 
 The only thing needed is a list name.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/listsByNameGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/lists/get-list
 
 ```perl
 my $name = 'your list name'; # string | Name of your list.
 ```
 
-And finally, call `lists_by_name_get` method from the API to load list details: 
+And finally, call `lists_by_listname_get` method from the API to load list details: 
 
 ```perl
-my $result = $api_instance->lists_by_name_get(name => $name);
+my $result = $api_instance->lists_by_listname_get(list_name => $name);
 ```
 
 ## The whole code to copy and paste:
@@ -61,19 +61,19 @@ my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY en
 my $api_instance = ElasticEmail::ListsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
 my $name = 'your list name'; # string | Name of your list.
 
 eval {
-    my $result = $api_instance->lists_by_name_get(name => $name);
+    my $result = $api_instance->lists_by_listname_get(list_name => $name);
     print Dumper($result);
 };
 if ($@) {
-    warn "Exception when calling ListsApi->lists_by_name_get: $@\n";
+    warn "Exception when calling ListsApi->lists_by_listname_get: $@\n";
 }
 ```
 

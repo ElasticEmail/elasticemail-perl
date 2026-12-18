@@ -35,44 +35,44 @@ Read your API key from the `ELASTICEMAIL_API_KEY` environment variable (remember
 ```perl
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::ContactsApi->new(
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
 );
 ```
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsDeletePost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/delete-contacts
 
-Create an `EmailsPayload` object with the emails of the contacts to delete (load `ElasticEmail::Object::EmailsPayload` too):
+Create an `ContactSelectionByEmails` object with the emails of the contacts to delete (load `ElasticEmail::Object::ContactSelectionByEmails` too):
 
 ```perl
-my $emails_payload = ElasticEmail::Object::EmailsPayload->new();
-$emails_payload->emails(['johnsmith@domain.com', 'johndoe@domain.com']);
+my $contact_selection_by_emails = ElasticEmail::Object::ContactSelectionByEmails->new();
+$contact_selection_by_emails->emails(['johnsmith@domain.com', 'johndoe@domain.com']);
 ```
 
 And finally, call `contacts_delete_post` method from the API to delete the contacts:
 
 ```perl
-$api_instance->contacts_delete_post(emails_payload => $emails_payload);
+$api_instance->contacts_delete_post(contact_selection_by_emails => $contact_selection_by_emails);
 ```
 
 ## The whole code to copy and paste:
 ```perl
 use Data::Dumper;
-use ElasticEmail::Object::EmailsPayload;
+use ElasticEmail::Object::ContactSelectionByEmails;
 use ElasticEmail::ContactsApi;
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::ContactsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $emails_payload = ElasticEmail::Object::EmailsPayload->new(); # EmailsPayload | Provide either rule or a list of emails, not both.
-$emails_payload->emails(['johnsmith@domain.com', 'johndoe@domain.com']);
+my $contact_selection_by_emails = ElasticEmail::Object::ContactSelectionByEmails->new(); # ContactSelectionByEmails | Provide either rule or a list of emails, not both.
+$contact_selection_by_emails->emails(['johnsmith@domain.com', 'johndoe@domain.com']);
 
 eval {
-    $api_instance->contacts_delete_post(emails_payload => $emails_payload);
+    $api_instance->contacts_delete_post(contact_selection_by_emails => $contact_selection_by_emails);
     print Dumper('Contacts deleted');
 };
 if ($@) {

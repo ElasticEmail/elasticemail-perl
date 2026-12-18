@@ -1,19 +1,19 @@
 use Data::Dumper;
-use ElasticEmail::Object::ListPayload;
+use ElasticEmail::Object::ListToAdd;
 use ElasticEmail::ListsApi;
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::ListsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $list_payload = ElasticEmail::Object::ListPayload->new(); # ListPayload | 
-$list_payload->list_name('List Name');
+my $list_to_add = ElasticEmail::Object::ListToAdd->new(); # ListToAdd | 
+$list_to_add->name('List Name');
 eval {
-    my $result = $api_instance->lists_post(list_payload => $list_payload);
+    my $result = $api_instance->lists_post(list_to_add => $list_to_add);
     print Dumper($result);
 };
 if ($@) {

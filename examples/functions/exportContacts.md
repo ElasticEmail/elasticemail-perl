@@ -28,6 +28,7 @@ Load library using below line:
 
 ```perl
 use ElasticEmail::ContactsApi;
+use ElasticEmail::Object::ContactSelectionByRule;
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable (remember to check a required access level) and get a client instance. The script stops with an error if the variable is not set: 
@@ -35,7 +36,7 @@ Read your API key from the `ELASTICEMAIL_API_KEY` environment variable (remember
 ```perl
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::ContactsApi->new(
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
 );
 ```
 
@@ -43,51 +44,55 @@ Create an options object:
 
 fileFormat - specify format in which file should be created, options are: "Csv" "Xml" "Json".
 fileName - you can specify file name of your choice
-rule - eg. rule=Status%20=%20Engaged – Query used for filtering
+rule - eg. `Status = Engaged` – the rule that selects the contacts, sent in the request body
 
 Other options:
 
 compressionFormat - "None" "Zip"
-emails - select contacts to export by providing array of emails
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsExportPost
+To export contacts by their email addresses instead, use `contacts_export_post` with a `ContactSelectionByEmails` object.
+
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/export-contacts-by-rule
 
 ```perl
-my $file_format = 'Csv'; # ExportFileFormats | Format of the exported file
-my $rule = 'Status = Engaged'; # string | Query used for filtering.
-my $compression_format = 'None'; # CompressionFormat | FileResponse compression format. None or Zip.
+my $file_format = 'Csv'; # ContactExportFileFormat | Format of the exported file
+my $rule = ElasticEmail::Object::ContactSelectionByRule->new(); # ContactSelectionByRule | The rule that selects the contacts
+$rule->rule('Status = Engaged');
+my $compression_format = 'None'; # ContactExportCompressionFormat | File compression format. None or Zip.
 my $file_name = 'Engaged Contacts.txt'; # string | Name of your file including extension.
 ```
-And finally, call `contacts_export_post` method from the API to export contacts: 
+And finally, call `contacts_export_by_rule_post` method from the API to export contacts: 
 
 ```perl
-my $result = $api_instance->contacts_export_post(file_format => $file_format, rule => $rule, compression_format => $compression_format, file_name => $file_name);
+my $result = $api_instance->contacts_export_by_rule_post(contact_selection_by_rule => $rule, file_format => $file_format, compression_format => $compression_format, file_name => $file_name);
 ```
 
 ## The whole code to copy and paste:
 ```perl
 use Data::Dumper;
 use ElasticEmail::ContactsApi;
+use ElasticEmail::Object::ContactSelectionByRule;
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::ContactsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $file_format = 'Csv'; # ExportFileFormats | Format of the exported file
-my $rule = 'Status = Engaged'; # string | Query used for filtering.
-my $compression_format = 'None'; # CompressionFormat | FileResponse compression format. None or Zip.
+my $file_format = 'Csv'; # ContactExportFileFormat | Format of the exported file
+my $rule = ElasticEmail::Object::ContactSelectionByRule->new(); # ContactSelectionByRule | The rule that selects the contacts
+$rule->rule('Status = Engaged');
+my $compression_format = 'None'; # ContactExportCompressionFormat | File compression format. None or Zip.
 my $file_name = 'Engaged Contacts.txt'; # string | Name of your file including extension.
 
 eval {
-    my $result = $api_instance->contacts_export_post(file_format => $file_format, rule => $rule, compression_format => $compression_format, file_name => $file_name);
+    my $result = $api_instance->contacts_export_by_rule_post(contact_selection_by_rule => $rule, file_format => $file_format, compression_format => $compression_format, file_name => $file_name);
     print Dumper($result);
 };
 if ($@) {
-    warn "Exception when calling ContactsApi->contacts_export_post: $@\n";
+    warn "Exception when calling ContactsApi->contacts_export_by_rule_post: $@\n";
 }
 ```
 

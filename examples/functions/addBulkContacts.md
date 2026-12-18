@@ -36,7 +36,7 @@ Read your API key from the `ELASTICEMAIL_API_KEY` environment variable (remember
 ```perl
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::ContactsApi->new(
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
 );
 ```
 
@@ -45,9 +45,14 @@ Create an instance of ContactsApi that will be used to add contacts.
 ```perl
 my $list_name = "test"; # string | Name of an existing list to add these contacts to
 my $encoding_name = "ASCII"; # string | In what encoding the file is uploaded
-my $file = "./functions/files/contacts.csv"; # string
+my $file = "./functions/files/contacts.csv"; # string | Path to the CSV, sent as the raw request body
 
-$api_instance->contacts_import_post(list_name => $list_name, encoding_name => $encoding_name, file => $file);
+open my $fh, '<:raw', $file or die "Cannot read $file: $!\n";
+my $body = do { local $/; <$fh> };
+close $fh;
+
+
+$api_instance->contacts_import_post(body => $body, content_disposition => 'attachment; filename="contacts.csv"', list_name => $list_name, encoding_name => $encoding_name);
 ```
 
 ## The whole code to copy and paste:
@@ -58,17 +63,21 @@ my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY en
 my $api_instance = ElasticEmail::ContactsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
 my $list_name = "test"; # string | Name of an existing list to add these contacts to
 my $encoding_name = "ASCII"; # string | In what encoding the file is uploaded
-my $file = "./functions/files/contacts.csv"; # string | 
+my $file = "./functions/files/contacts.csv"; # string | Path to the CSV, sent as the raw request body
+
+open my $fh, '<:raw', $file or die "Cannot read $file: $!\n";
+my $body = do { local $/; <$fh> };
+close $fh;
 
 eval {
-    $api_instance->contacts_import_post(list_name => $list_name, encoding_name => $encoding_name, file => $file);
+    $api_instance->contacts_import_post(body => $body, content_disposition => 'attachment; filename="contacts.csv"', list_name => $list_name, encoding_name => $encoding_name);
     print Dumper('Contacts added')
 };
 if ($@) {

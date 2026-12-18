@@ -1,35 +1,35 @@
 use ElasticEmail::EmailsApi;
-use ElasticEmail::Object::TransactionalRecipient;
-use ElasticEmail::Object::EmailTransactionalMessageData;
-use ElasticEmail::Object::BodyPart;
-use ElasticEmail::Object::Options;
+use ElasticEmail::Object::TransactionalEmailRecipients;
+use ElasticEmail::Object::TransactionalEmail;
+use ElasticEmail::Object::EmailBodyPart;
+use ElasticEmail::Object::EmailOptions;
 
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::EmailsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
 # README:BEGIN quickstart
-my $email_transactional_message_data = ElasticEmail::Object::EmailTransactionalMessageData->new(); # EmailTransactionalMessageData | Email data
-my $recipient = ElasticEmail::Object::TransactionalRecipient->new();
+my $transactional_email = ElasticEmail::Object::TransactionalEmail->new(); # TransactionalEmail | Email data
+my $recipient = ElasticEmail::Object::TransactionalEmailRecipients->new();
 
 $recipient->to(['test@domain.com']);
 $recipient->cc(['test@domain.com']);
 $recipient->bcc(['test@domain.com']);
-$email_transactional_message_data->recipients($recipient);
+$transactional_email->recipients($recipient);
 
 
 my $content = ElasticEmail::Object::EmailContent->new();
 
-my $html_body = ElasticEmail::Object::BodyPart->new();
-$html_body->content_type('HTML');
+my $html_body = ElasticEmail::Object::EmailBodyPart->new();
+$html_body->content_type('Html');
 $html_body->content('<strong>test</strong>');
 
-my $text_body = ElasticEmail::Object::BodyPart->new();
+my $text_body = ElasticEmail::Object::EmailBodyPart->new();
 $text_body->content_type('PlainText');
 $text_body->content('test');
 
@@ -40,11 +40,11 @@ $content->from('test@domain.com');
 $content->subject('template subject');
 $content->template_name('template name');
 
-my $options = ElasticEmail::Object::Options->new();
+my $options = ElasticEmail::Object::EmailOptions->new();
 $options->channel_name('channel name');
-$email_transactional_message_data->options($options);
+$transactional_email->options($options);
 
-$email_transactional_message_data->content($content);
+$transactional_email->content($content);
 
 # One new key per send (a UUID v4); reuse it only to retry this same send with the same message.
 open my $urandom, '<:raw', '/dev/urandom' or die "Cannot read /dev/urandom: $!\n";
@@ -56,8 +56,8 @@ $uuid_bytes[8] = ($uuid_bytes[8] & 0x3f) | 0x80;
 my $idempotency_key = sprintf '%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x', @uuid_bytes;
 
 eval {
-    my $result = $api_instance->emails_transactional_post(email_transactional_message_data => $email_transactional_message_data, idempotency_key => $idempotency_key);
-    print "Email sent. TransactionID: ", $result->transaction_id, "\n";
+    my $result = $api_instance->emails_transactional_post(transactional_email => $transactional_email, idempotency_key => $idempotency_key);
+    print "Email sent. TransactionID: ", $result->data->transaction_id, "\n";
     print "Idempotency-Key: $idempotency_key\n";
 };
 if ($@) {
