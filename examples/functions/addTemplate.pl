@@ -1,21 +1,21 @@
 use Data::Dumper;
 use ElasticEmail::TemplatesApi;
-use ElasticEmail::Object::TemplatePayload;
-use ElasticEmail::Object::BodyPart;
+use ElasticEmail::Object::TemplateToSave;
+use ElasticEmail::Object::TemplateBodyPart;
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::TemplatesApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $template_payload = ElasticEmail::Object::TemplatePayload->new(); # TemplatePayload | 
-$template_payload->name('template name');
-$template_payload->subject('template subject');
+my $template_to_save = ElasticEmail::Object::TemplateToSave->new(); # TemplateToSave | 
+$template_to_save->name('template name');
+$template_to_save->subject('template subject');
 
-my $body = ElasticEmail::Object::BodyPart->new();
+my $body = ElasticEmail::Object::TemplateBodyPart->new();
 $body->content_type('HTML');
 $body->content('<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
         <html xmlns="http://www.w3.org/1999/xhtml" lang="EN">
@@ -36,11 +36,11 @@ $body->content('<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "
         </body>
         </html>');
 
-$template_payload->template_scope('Global');
-$template_payload->body([$body]);
+$template_to_save->template_scope('Global');
+$template_to_save->body([$body]);
 
 eval {
-    my $result = $api_instance->templates_post(template_payload => $template_payload);
+    my $result = $api_instance->templates_post(template_to_save => $template_to_save);
     print Dumper($result);
 };
 if ($@) {

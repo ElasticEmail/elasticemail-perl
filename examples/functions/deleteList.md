@@ -35,13 +35,13 @@ Read your API key from the `ELASTICEMAIL_API_KEY` environment variable (remember
 ```perl
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::ListsApi->new(
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
 );
 ```
 
 The only thing needed is a list name.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsByEmailDelete
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/lists/delete-list
 
 Create an instance of ListsApi that will be used to delete a list.
 
@@ -51,10 +51,10 @@ $response = $apiInstance->listsByNameDelete($name);
 ```
 
 
-And finally, call `lists_by_name_delete` method from the API to delete a list: 
+And finally, call `lists_by_listname_delete` method from the API to delete a list: 
 
 ```perl
-$api_instance->lists_by_name_delete(name => $name);
+$api_instance->lists_by_listname_delete(list_name => $name);
 ```
 
 
@@ -66,19 +66,19 @@ my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY en
 my $api_instance = ElasticEmail::ListsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
 my $name = 'list name';  # string | Name of your list to delete.
 
 eval {
-    $api_instance->lists_by_name_delete(name => $name);
+    $api_instance->lists_by_listname_delete(list_name => $name);
     print Dumper('List deleted');
 };
 if ($@) {
-    warn "Exception when calling ListsApi->lists_by_name_delete: $@\n";
+    warn "Exception when calling ListsApi->lists_by_listname_delete: $@\n";
 }
 ```
 

@@ -5,26 +5,30 @@
 use ElasticEmail::Object::ListsApi;
 ```
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**lists_by_listname_contacts_get**](ListsApi.md#lists_by_listname_contacts_get) | **GET** /lists/{listname}/contacts | Load Contacts in List
-[**lists_by_name_contacts_post**](ListsApi.md#lists_by_name_contacts_post) | **POST** /lists/{name}/contacts | Add Contacts to List
-[**lists_by_name_contacts_remove_post**](ListsApi.md#lists_by_name_contacts_remove_post) | **POST** /lists/{name}/contacts/remove | Remove Contacts from List
-[**lists_by_name_delete**](ListsApi.md#lists_by_name_delete) | **DELETE** /lists/{name} | Delete List
-[**lists_by_name_get**](ListsApi.md#lists_by_name_get) | **GET** /lists/{name} | Load List
-[**lists_by_name_put**](ListsApi.md#lists_by_name_put) | **PUT** /lists/{name} | Update List
-[**lists_get**](ListsApi.md#lists_get) | **GET** /lists | Load Lists
+[**lists_by_listname_contacts_all_post**](ListsApi.md#lists_by_listname_contacts_all_post) | **POST** /lists/{listName}/contacts/all | Add All Contacts to List
+[**lists_by_listname_contacts_by_rule_post**](ListsApi.md#lists_by_listname_contacts_by_rule_post) | **POST** /lists/{listName}/contacts/by-rule | Add Contacts to List by Rule
+[**lists_by_listname_contacts_get**](ListsApi.md#lists_by_listname_contacts_get) | **GET** /lists/{listName}/contacts | List Contacts in List
+[**lists_by_listname_contacts_post**](ListsApi.md#lists_by_listname_contacts_post) | **POST** /lists/{listName}/contacts | Add Contacts to List
+[**lists_by_listname_contacts_remove_all_post**](ListsApi.md#lists_by_listname_contacts_remove_all_post) | **POST** /lists/{listName}/contacts/remove/all | Remove All Contacts from List
+[**lists_by_listname_contacts_remove_by_rule_post**](ListsApi.md#lists_by_listname_contacts_remove_by_rule_post) | **POST** /lists/{listName}/contacts/remove/by-rule | Remove Contacts from List by Rule
+[**lists_by_listname_contacts_remove_post**](ListsApi.md#lists_by_listname_contacts_remove_post) | **POST** /lists/{listName}/contacts/remove | Remove Contacts from List
+[**lists_by_listname_delete**](ListsApi.md#lists_by_listname_delete) | **DELETE** /lists/{listName} | Delete List
+[**lists_by_listname_get**](ListsApi.md#lists_by_listname_get) | **GET** /lists/{listName} | Get List
+[**lists_by_listname_patch**](ListsApi.md#lists_by_listname_patch) | **PATCH** /lists/{listName} | Update List
+[**lists_get**](ListsApi.md#lists_get) | **GET** /lists | List Lists
 [**lists_post**](ListsApi.md#lists_post) | **POST** /lists | Add List
 
 
-# **lists_by_listname_contacts_get**
-> ARRAY[Contact] lists_by_listname_contacts_get(listname => $listname, limit => $limit, offset => $offset)
+# **lists_by_listname_contacts_all_post**
+> ListDetailsApi5Envelope lists_by_listname_contacts_all_post(list_name => $list_name, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
 
-Load Contacts in List
+Add All Contacts to List
 
-Returns a list of contacts. Required Access Level: ViewContacts
+Adds every contact on the account to the list, in the background. Contacts that join start the list's on-add campaigns and automations. Required Access Level: ModifyContacts
 
 ### Example
 ```perl
@@ -33,17 +37,126 @@ use ElasticEmail::ListsApi;
 my $api_instance = ElasticEmail::ListsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => 'YOUR_API_KEY'},
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $listname = My List 1; # string | Name of your list.
-my $limit = 100; # int | Maximum number of returned items.
-my $offset = 20; # int | How many items should be returned ahead.
+my $list_name = "list_name_example"; # string | Exact list name.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 
 eval {
-    my $result = $api_instance->lists_by_listname_contacts_get(listname => $listname, limit => $limit, offset => $offset);
+    my $result = $api_instance->lists_by_listname_contacts_all_post(list_name => $list_name, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
+    print Dumper($result);
+};
+if ($@) {
+    warn "Exception when calling ListsApi->lists_by_listname_contacts_all_post: $@\n";
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **list_name** | **string**| Exact list name. | 
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**ListDetailsApi5Envelope**](ListDetailsApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **lists_by_listname_contacts_by_rule_post**
+> ListDetailsApi5Envelope lists_by_listname_contacts_by_rule_post(list_name => $list_name, list_contact_rule => $list_contact_rule, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
+
+Add Contacts to List by Rule
+
+Adds the contacts that match a rule to the list, in the background. The rule needs at least one complete condition; to add every contact, use the operation for all contacts. Contacts that join start the list's on-add campaigns and automations. Required Access Level: ModifyContacts
+
+### Example
+```perl
+use Data::Dumper;
+use ElasticEmail::ListsApi;
+my $api_instance = ElasticEmail::ListsApi->new(
+
+    # Configure API key authorization: apikey
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
+    # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
+);
+
+my $list_name = "list_name_example"; # string | Exact list name.
+my $list_contact_rule = ElasticEmail::Object::ListContactRule->new(); # ListContactRule | The rule that selects the contacts to add.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+
+eval {
+    my $result = $api_instance->lists_by_listname_contacts_by_rule_post(list_name => $list_name, list_contact_rule => $list_contact_rule, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
+    print Dumper($result);
+};
+if ($@) {
+    warn "Exception when calling ListsApi->lists_by_listname_contacts_by_rule_post: $@\n";
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **list_name** | **string**| Exact list name. | 
+ **list_contact_rule** | [**ListContactRule**](ListContactRule.md)| The rule that selects the contacts to add. | 
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**ListDetailsApi5Envelope**](ListDetailsApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **lists_by_listname_contacts_get**
+> ContactDetailsListApi5Envelope lists_by_listname_contacts_get(list_name => $list_name, limit => $limit, offset => $offset, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
+
+List Contacts in List
+
+Returns the list's contacts, newest first. Pages reach 100,000 contacts deep (offset + limit); export the contacts to read further. Required Access Level: ViewContacts
+
+### Example
+```perl
+use Data::Dumper;
+use ElasticEmail::ListsApi;
+my $api_instance = ElasticEmail::ListsApi->new(
+
+    # Configure API key authorization: apikey
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
+    # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
+);
+
+my $list_name = "list_name_example"; # string | Exact list name.
+my $limit = 50; # int | How many contacts to return.
+my $offset = 0; # int | How many contacts to skip. offset + limit can be at most 100,000.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+
+eval {
+    my $result = $api_instance->lists_by_listname_contacts_get(list_name => $list_name, limit => $limit, offset => $offset, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
     print Dumper($result);
 };
 if ($@) {
@@ -55,13 +168,14 @@ if ($@) {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **listname** | **string**| Name of your list. | 
- **limit** | **int**| Maximum number of returned items. | [optional] 
- **offset** | **int**| How many items should be returned ahead. | [optional] 
+ **list_name** | **string**| Exact list name. | 
+ **limit** | **int**| How many contacts to return. | [optional] [default to 50]
+ **offset** | **int**| How many contacts to skip. offset + limit can be at most 100,000. | [optional] [default to 0]
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**ARRAY[Contact]**](Contact.md)
+[**ContactDetailsListApi5Envelope**](ContactDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -70,16 +184,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **lists_by_name_contacts_post**
-> ContactsList lists_by_name_contacts_post(name => $name, emails_payload => $emails_payload)
+# **lists_by_listname_contacts_post**
+> ListContactChangesApi5Envelope lists_by_listname_contacts_post(list_name => $list_name, list_contact_emails => $list_contact_emails, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
 
 Add Contacts to List
 
-Add existing Contacts to specified list. Required Access Level: ModifyContacts
+Adds existing contacts to the list by address, up to 1,000, and returns once they are on it. The response says, for each address, whether its contact was added, was already on the list, or does not exist. Contacts that join start the list's on-add campaigns and automations, which run in the background. Required Access Level: ModifyContacts
 
 ### Example
 ```perl
@@ -88,20 +202,21 @@ use ElasticEmail::ListsApi;
 my $api_instance = ElasticEmail::ListsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => 'YOUR_API_KEY'},
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $name = My List 1; # string | Name of your list.
-my $emails_payload = ElasticEmail::Object::EmailsPayload->new(); # EmailsPayload | Provide either rule or a list of emails, not both.
+my $list_name = "list_name_example"; # string | Exact list name.
+my $list_contact_emails = ElasticEmail::Object::ListContactEmails->new(); # ListContactEmails | Addresses of the contacts to add.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 
 eval {
-    my $result = $api_instance->lists_by_name_contacts_post(name => $name, emails_payload => $emails_payload);
+    my $result = $api_instance->lists_by_listname_contacts_post(list_name => $list_name, list_contact_emails => $list_contact_emails, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
     print Dumper($result);
 };
 if ($@) {
-    warn "Exception when calling ListsApi->lists_by_name_contacts_post: $@\n";
+    warn "Exception when calling ListsApi->lists_by_listname_contacts_post: $@\n";
 }
 ```
 
@@ -109,12 +224,13 @@ if ($@) {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string**| Name of your list. | 
- **emails_payload** | [**EmailsPayload**](EmailsPayload.md)| Provide either rule or a list of emails, not both. | 
+ **list_name** | **string**| Exact list name. | 
+ **list_contact_emails** | [**ListContactEmails**](ListContactEmails.md)| Addresses of the contacts to add. | 
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**ContactsList**](ContactsList.md)
+[**ListContactChangesApi5Envelope**](ListContactChangesApi5Envelope.md)
 
 ### Authorization
 
@@ -123,16 +239,124 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **lists_by_name_contacts_remove_post**
-> lists_by_name_contacts_remove_post(name => $name, emails_payload => $emails_payload)
+# **lists_by_listname_contacts_remove_all_post**
+> ListDetailsApi5Envelope lists_by_listname_contacts_remove_all_post(list_name => $list_name, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
+
+Remove All Contacts from List
+
+Removes every contact from the list, in the background, and keeps the list. The contacts are not deleted. A removed contact comes back only when it is added again. Required Access Level: ModifyContacts
+
+### Example
+```perl
+use Data::Dumper;
+use ElasticEmail::ListsApi;
+my $api_instance = ElasticEmail::ListsApi->new(
+
+    # Configure API key authorization: apikey
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
+    # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
+);
+
+my $list_name = "list_name_example"; # string | Exact list name.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+
+eval {
+    my $result = $api_instance->lists_by_listname_contacts_remove_all_post(list_name => $list_name, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
+    print Dumper($result);
+};
+if ($@) {
+    warn "Exception when calling ListsApi->lists_by_listname_contacts_remove_all_post: $@\n";
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **list_name** | **string**| Exact list name. | 
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**ListDetailsApi5Envelope**](ListDetailsApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **lists_by_listname_contacts_remove_by_rule_post**
+> ListDetailsApi5Envelope lists_by_listname_contacts_remove_by_rule_post(list_name => $list_name, list_contact_rule => $list_contact_rule, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
+
+Remove Contacts from List by Rule
+
+Removes the list's contacts that match a rule, in the background. The contacts are not deleted. The rule needs at least one complete condition; to empty the list, use the operation that removes all contacts. A removed contact comes back only when it is added again. Required Access Level: ModifyContacts
+
+### Example
+```perl
+use Data::Dumper;
+use ElasticEmail::ListsApi;
+my $api_instance = ElasticEmail::ListsApi->new(
+
+    # Configure API key authorization: apikey
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
+    # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
+);
+
+my $list_name = "list_name_example"; # string | Exact list name.
+my $list_contact_rule = ElasticEmail::Object::ListContactRule->new(); # ListContactRule | The rule that selects the contacts to remove.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+
+eval {
+    my $result = $api_instance->lists_by_listname_contacts_remove_by_rule_post(list_name => $list_name, list_contact_rule => $list_contact_rule, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
+    print Dumper($result);
+};
+if ($@) {
+    warn "Exception when calling ListsApi->lists_by_listname_contacts_remove_by_rule_post: $@\n";
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **list_name** | **string**| Exact list name. | 
+ **list_contact_rule** | [**ListContactRule**](ListContactRule.md)| The rule that selects the contacts to remove. | 
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**ListDetailsApi5Envelope**](ListDetailsApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **lists_by_listname_contacts_remove_post**
+> ListContactChangesApi5Envelope lists_by_listname_contacts_remove_post(list_name => $list_name, list_contact_emails => $list_contact_emails, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
 
 Remove Contacts from List
 
-Remove specified Contacts from your list. Required Access Level: ModifyContacts
+Removes contacts from the list by address, up to 1,000, and returns once they are off it. The contacts are not deleted. The response says, for each address, whether its contact was removed, was not on the list, or does not exist. A removed contact comes back only when it is added again. Required Access Level: ModifyContacts
 
 ### Example
 ```perl
@@ -141,19 +365,21 @@ use ElasticEmail::ListsApi;
 my $api_instance = ElasticEmail::ListsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => 'YOUR_API_KEY'},
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $name = My List 1; # string | Name of your list.
-my $emails_payload = ElasticEmail::Object::EmailsPayload->new(); # EmailsPayload | Provide either rule or a list of emails, not both.
+my $list_name = "list_name_example"; # string | Exact list name.
+my $list_contact_emails = ElasticEmail::Object::ListContactEmails->new(); # ListContactEmails | Addresses of the contacts to remove.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 
 eval {
-    $api_instance->lists_by_name_contacts_remove_post(name => $name, emails_payload => $emails_payload);
+    my $result = $api_instance->lists_by_listname_contacts_remove_post(list_name => $list_name, list_contact_emails => $list_contact_emails, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
+    print Dumper($result);
 };
 if ($@) {
-    warn "Exception when calling ListsApi->lists_by_name_contacts_remove_post: $@\n";
+    warn "Exception when calling ListsApi->lists_by_listname_contacts_remove_post: $@\n";
 }
 ```
 
@@ -161,12 +387,13 @@ if ($@) {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string**| Name of your list. | 
- **emails_payload** | [**EmailsPayload**](EmailsPayload.md)| Provide either rule or a list of emails, not both. | 
+ **list_name** | **string**| Exact list name. | 
+ **list_contact_emails** | [**ListContactEmails**](ListContactEmails.md)| Addresses of the contacts to remove. | 
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-void (empty response body)
+[**ListContactChangesApi5Envelope**](ListContactChangesApi5Envelope.md)
 
 ### Authorization
 
@@ -175,16 +402,16 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **lists_by_name_delete**
-> lists_by_name_delete(name => $name)
+# **lists_by_listname_delete**
+> Api5Envelope lists_by_listname_delete(list_name => $list_name, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
 
 Delete List
 
-Deletes List and removes all the Contacts from it (does not delete Contacts). Required Access Level: ModifyContacts
+Permanently deletes a list. Its contacts are not deleted. A list that a campaign, segment, sign-up form, landing page or paid product uses is not deleted; the refusal names what uses it. Automations that use the list are marked invalid, so they stop, even when the delete is then refused or fails. An API key without access to automations cannot delete a list that one uses. Required Access Level: ModifyContacts
 
 ### Example
 ```perl
@@ -193,69 +420,20 @@ use ElasticEmail::ListsApi;
 my $api_instance = ElasticEmail::ListsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => 'YOUR_API_KEY'},
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $name = My List 1; # string | Name of your list.
+my $list_name = "list_name_example"; # string | Exact list name.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 
 eval {
-    $api_instance->lists_by_name_delete(name => $name);
-};
-if ($@) {
-    warn "Exception when calling ListsApi->lists_by_name_delete: $@\n";
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **name** | **string**| Name of your list. | 
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[apikey](../README.md#apikey)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: Not defined
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **lists_by_name_get**
-> ContactsList lists_by_name_get(name => $name)
-
-Load List
-
-Returns detailed information about specified list. Required Access Level: ViewContacts
-
-### Example
-```perl
-use Data::Dumper;
-use ElasticEmail::ListsApi;
-my $api_instance = ElasticEmail::ListsApi->new(
-
-    # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => 'YOUR_API_KEY'},
-    # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
-);
-
-my $name = My List 1; # string | Name of your list.
-
-eval {
-    my $result = $api_instance->lists_by_name_get(name => $name);
+    my $result = $api_instance->lists_by_listname_delete(list_name => $list_name, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
     print Dumper($result);
 };
 if ($@) {
-    warn "Exception when calling ListsApi->lists_by_name_get: $@\n";
+    warn "Exception when calling ListsApi->lists_by_listname_delete: $@\n";
 }
 ```
 
@@ -263,11 +441,12 @@ if ($@) {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string**| Name of your list. | 
+ **list_name** | **string**| Exact list name. | 
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**ContactsList**](ContactsList.md)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -276,16 +455,69 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **lists_by_name_put**
-> ContactsList lists_by_name_put(name => $name, list_update_payload => $list_update_payload)
+# **lists_by_listname_get**
+> ListDetailsApi5Envelope lists_by_listname_get(list_name => $list_name, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
+
+Get List
+
+Returns one list. Required Access Level: ViewContacts
+
+### Example
+```perl
+use Data::Dumper;
+use ElasticEmail::ListsApi;
+my $api_instance = ElasticEmail::ListsApi->new(
+
+    # Configure API key authorization: apikey
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
+    # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
+);
+
+my $list_name = "list_name_example"; # string | Exact list name.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+
+eval {
+    my $result = $api_instance->lists_by_listname_get(list_name => $list_name, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
+    print Dumper($result);
+};
+if ($@) {
+    warn "Exception when calling ListsApi->lists_by_listname_get: $@\n";
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **list_name** | **string**| Exact list name. | 
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**ListDetailsApi5Envelope**](ListDetailsApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **lists_by_listname_patch**
+> ListDetailsApi5Envelope lists_by_listname_patch(list_name => $list_name, list_changes => $list_changes, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
 
 Update List
 
-Update existing list. Required Access Level: ModifyContacts
+Renames a list or changes whether its recipients can leave only this list. Only the fields in the body change: a field left out, or sent as null, keeps its current value. Campaigns and automations that use the list follow a rename. Required Access Level: ModifyContacts
 
 ### Example
 ```perl
@@ -294,20 +526,21 @@ use ElasticEmail::ListsApi;
 my $api_instance = ElasticEmail::ListsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => 'YOUR_API_KEY'},
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $name = My List 1; # string | Name of your list.
-my $list_update_payload = ElasticEmail::Object::ListUpdatePayload->new(); # ListUpdatePayload | 
+my $list_name = "list_name_example"; # string | Exact current list name.
+my $list_changes = ElasticEmail::Object::ListChanges->new(); # ListChanges | Values to change.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 
 eval {
-    my $result = $api_instance->lists_by_name_put(name => $name, list_update_payload => $list_update_payload);
+    my $result = $api_instance->lists_by_listname_patch(list_name => $list_name, list_changes => $list_changes, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
     print Dumper($result);
 };
 if ($@) {
-    warn "Exception when calling ListsApi->lists_by_name_put: $@\n";
+    warn "Exception when calling ListsApi->lists_by_listname_patch: $@\n";
 }
 ```
 
@@ -315,12 +548,13 @@ if ($@) {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **string**| Name of your list. | 
- **list_update_payload** | [**ListUpdatePayload**](ListUpdatePayload.md)|  | 
+ **list_name** | **string**| Exact current list name. | 
+ **list_changes** | [**ListChanges**](ListChanges.md)| Values to change. | 
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**ContactsList**](ContactsList.md)
+[**ListDetailsApi5Envelope**](ListDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -329,16 +563,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **lists_get**
-> ARRAY[ContactsList] lists_get(limit => $limit, offset => $offset)
+> ListDetailsListApi5Envelope lists_get(limit => $limit, offset => $offset, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
 
-Load Lists
+List Lists
 
-Returns all your existing lists. Required Access Level: ViewContacts
+Returns the account's lists, oldest first. An account without marketing features lists none. Required Access Level: ViewContacts
 
 ### Example
 ```perl
@@ -347,16 +581,17 @@ use ElasticEmail::ListsApi;
 my $api_instance = ElasticEmail::ListsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => 'YOUR_API_KEY'},
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $limit = 100; # int | Maximum number of returned items.
-my $offset = 20; # int | How many items should be returned ahead.
+my $limit = 50; # int | How many lists to return.
+my $offset = 0; # int | How many lists to skip.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 
 eval {
-    my $result = $api_instance->lists_get(limit => $limit, offset => $offset);
+    my $result = $api_instance->lists_get(limit => $limit, offset => $offset, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
     print Dumper($result);
 };
 if ($@) {
@@ -368,12 +603,13 @@ if ($@) {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int**| Maximum number of returned items. | [optional] 
- **offset** | **int**| How many items should be returned ahead. | [optional] 
+ **limit** | **int**| How many lists to return. | [optional] [default to 50]
+ **offset** | **int**| How many lists to skip. | [optional] [default to 0]
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**ARRAY[ContactsList]**](ContactsList.md)
+[**ListDetailsListApi5Envelope**](ListDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -382,16 +618,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **lists_post**
-> ContactsList lists_post(list_payload => $list_payload)
+> ListContactChangesApi5Envelope lists_post(list_to_add => $list_to_add, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as)
 
 Add List
 
-Add a new list. Required Access Level: ModifyContacts
+Creates a list, empty or with existing contacts given by address. The response says, for each address given, whether its contact was added or the account has no contact with it. Required Access Level: ModifyContacts
 
 ### Example
 ```perl
@@ -400,15 +636,16 @@ use ElasticEmail::ListsApi;
 my $api_instance = ElasticEmail::ListsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => 'YOUR_API_KEY'},
+    api_key => {'X-Auth-Token' => 'YOUR_API_KEY'},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $list_payload = ElasticEmail::Object::ListPayload->new(); # ListPayload | 
+my $list_to_add = ElasticEmail::Object::ListToAdd->new(); # ListToAdd | The list to create.
+my $x_elastic_email_impersonate_as = "x_elastic_email_impersonate_as_example"; # string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 
 eval {
-    my $result = $api_instance->lists_post(list_payload => $list_payload);
+    my $result = $api_instance->lists_post(list_to_add => $list_to_add, x_elastic_email_impersonate_as => $x_elastic_email_impersonate_as);
     print Dumper($result);
 };
 if ($@) {
@@ -420,11 +657,12 @@ if ($@) {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **list_payload** | [**ListPayload**](ListPayload.md)|  | 
+ **list_to_add** | [**ListToAdd**](ListToAdd.md)| The list to create. | 
+ **x_elastic_email_impersonate_as** | **string**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**ContactsList**](ContactsList.md)
+[**ListContactChangesApi5Envelope**](ListContactChangesApi5Envelope.md)
 
 ### Authorization
 
@@ -433,7 +671,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

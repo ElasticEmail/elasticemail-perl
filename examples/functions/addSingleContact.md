@@ -29,7 +29,8 @@ Load libraries using below line:
 
 ```perl
 use ElasticEmail::ContactsApi;
-use ElasticEmail::Object::ContactPayload;
+use ElasticEmail::Object::ContactToAdd;
+use ElasticEmail::Object::ContactsToAdd;
 ```
 
 Read your API key from the `ELASTICEMAIL_API_KEY` environment variable (remember to check a required access level) and get a client instance. The script stops with an error if the variable is not set: 
@@ -37,7 +38,7 @@ Read your API key from the `ELASTICEMAIL_API_KEY` environment variable (remember
 ```perl
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::ContactsApi->new(
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
 );
 ```
 
@@ -47,26 +48,33 @@ You can pass an array with up to 1000 contacts.
 
 The `Email` field is mandatory, the rest is optional.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/add-contacts
 
 ```perl
-my $contact_payload = ElasticEmail::Object::ContactPayload->new(); # ARRAY[ContactPayload]
-$contact_payload->email('test@domain.com');
-$contact_payload->first_name('test');
-$contact_payload->last_name('test');
-$contact_payload->status('Active');
+my $contact_to_add = ElasticEmail::Object::ContactToAdd->new(); # ARRAY[ContactToAdd]
+$contact_to_add->email('test@domain.com');
+$contact_to_add->first_name('test');
+$contact_to_add->last_name('test');
+$contact_to_add->status('Active');
+
+my @contact_to_add_array = ();
+push(@contact_to_add_array, $contact_to_add);
 ```
 
-Specify an existing list name in options, otherwise contacts will be added to all contacts.
+Specify an existing list name, otherwise contacts will be added to all contacts. Put the contacts and the list names together in one `ContactsToAdd` object:
 
 ```perl
 my $listnames = ["perlList"]; # ARRAY[string] | Names of lists to which the uploaded contacts should be added to
+
+my $contacts_to_add = ElasticEmail::Object::ContactsToAdd->new(); # ContactsToAdd | The contacts, and the lists to add them to
+$contacts_to_add->contacts(\@contact_to_add_array);
+$contacts_to_add->list_names($listnames);
 ```
 
 And finally, call `contacts_post` method from the API to add contacts: 
 
 ```perl
-my $result = $api_instance->contacts_post(contact_payload => @contact_payload_array, listnames => $listnames);
+my $result = $api_instance->contacts_post(contacts_to_add => $contacts_to_add);
 ```
 
 ## The whole code to copy and paste:
@@ -75,30 +83,35 @@ my $result = $api_instance->contacts_post(contact_payload => @contact_payload_ar
 use Data::Dumper;
 use JSON;
 use ElasticEmail::ContactsApi;
-use ElasticEmail::Object::ContactPayload;
+use ElasticEmail::Object::ContactToAdd;
+use ElasticEmail::Object::ContactsToAdd;
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::ContactsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
-my $contact_payload = ElasticEmail::Object::ContactPayload->new(); # ARRAY[ContactPayload] | 
-$contact_payload->email('test@domain.com');
-$contact_payload->first_name('test');
-$contact_payload->last_name('test');
-$contact_payload->status('Active');
+my $contact_to_add = ElasticEmail::Object::ContactToAdd->new(); # ARRAY[ContactToAdd] | 
+$contact_to_add->email('test@domain.com');
+$contact_to_add->first_name('test');
+$contact_to_add->last_name('test');
+$contact_to_add->status('Active');
 
 
-my @contact_payload_array = ();
-push(@contact_payload_array, $contact_payload);
+my @contact_to_add_array = ();
+push(@contact_to_add_array, $contact_to_add);
 
 my $listnames = ["perlList"]; # ARRAY[string] | Names of lists to which the uploaded contacts should be added to
 
+my $contacts_to_add = ElasticEmail::Object::ContactsToAdd->new(); # ContactsToAdd | The contacts, and the lists to add them to
+$contacts_to_add->contacts(\@contact_to_add_array);
+$contacts_to_add->list_names($listnames);
+
 eval {
-    my $result = $api_instance->contacts_post(contact_payload => @contact_payload_array, listnames => $listnames);
+    my $result = $api_instance->contacts_post(contacts_to_add => $contacts_to_add);
     print Dumper($result);
 };
 if ($@) {

@@ -1,0 +1,16 @@
+# ElasticEmail::Object::DomainToAdd
+
+## Load the model package
+```perl
+use ElasticEmail::Object::DomainToAdd;
+```
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**name** | **string** | The domain name to send from, e.g. example.com. Without a protocol, port or path. | 
+**set_as_default** | **boolean** | Whether to make this domain the account&#39;s default sender. Applied once its SPF record verifies, not before. | [optional] 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

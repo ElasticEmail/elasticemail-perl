@@ -35,23 +35,23 @@ Read your API key from the `ELASTICEMAIL_API_KEY` environment variable (remember
 ```perl
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::TemplatesApi->new(
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
 );
 ```
 
 To delete a template you need to specfiy it's name:
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/templatesByNameDelete
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/templates/delete-template
 
 ```perl
 my $name = 'template name'; # string | Name of template.
 ```
 
 
-And finally, call `templates_by_name_delete` method from the API to delete a template: 
+And finally, call `templates_by_templatename_delete` method from the API to delete a template: 
 
 ```perl
-$api_instance->templates_by_name_delete(name => $name);
+$api_instance->templates_by_templatename_delete(template_name => $name);
 ```
 
 
@@ -64,19 +64,19 @@ my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY en
 my $api_instance = ElasticEmail::TemplatesApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
 my $name = 'template name'; # string | Name of template.
 
 eval {
-    $api_instance->templates_by_name_delete(name => $name);
+    $api_instance->templates_by_templatename_delete(template_name => $name);
     print Dumper('Template deleted');
 };
 if ($@) {
-    warn "Exception when calling TemplatesApi->templates_by_name_delete: $@\n";
+    warn "Exception when calling TemplatesApi->templates_by_templatename_delete: $@\n";
 }
 ```
 

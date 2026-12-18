@@ -35,24 +35,28 @@ Read your API key from the `ELASTICEMAIL_API_KEY` environment variable (remember
 ```perl
 my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY environment variable\n";
 my $api_instance = ElasticEmail::ContactsApi->new(
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
 );
 ```
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsImportPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/import-contacts
 
-Set the path to the CSV file and its encoding. There is a sample file in `files/contacts.csv`. Optionally, name an existing list to add the contacts to; otherwise they are only added to all contacts. The client reads the file and sends it as the multipart `file` field:
+Set the path to the CSV file and its encoding. There is a sample file in `files/contacts.csv`. Optionally, name an existing list to add the contacts to; otherwise they are only added to all contacts. The file's raw bytes are sent as the whole request body, with its name in the `Content-Disposition` header:
 
 ```perl
 my $list_name = 'My New List';
 my $encoding_name = 'utf-8';
 my $file = dirname(__FILE__) . '/files/contacts.csv'; # needs: use File::Basename qw(dirname);
+
+open my $fh, '<:raw', $file or die "Cannot read $file: $!\n";
+my $body = do { local $/; <$fh> };
+close $fh;
 ```
 
 And finally, call `contacts_import_post` method from the API to upload the contacts:
 
 ```perl
-$api_instance->contacts_import_post(list_name => $list_name, encoding_name => $encoding_name, file => $file);
+$api_instance->contacts_import_post(body => $body, content_disposition => 'attachment; filename="contacts.csv"', list_name => $list_name, encoding_name => $encoding_name);
 ```
 
 ## The whole code to copy and paste:
@@ -64,17 +68,21 @@ my $api_key = $ENV{ELASTICEMAIL_API_KEY} or die "Set the ELASTICEMAIL_API_KEY en
 my $api_instance = ElasticEmail::ContactsApi->new(
 
     # Configure API key authorization: apikey
-    api_key => {'X-ElasticEmail-ApiKey' => $api_key},
+    api_key => {'X-Auth-Token' => $api_key},
     # uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-    #api_key_prefix => {'X-ElasticEmail-ApiKey' => 'Bearer'},
+    #api_key_prefix => {'X-Auth-Token' => 'Bearer'},
 );
 
 my $list_name = 'My New List'; # string | Name of an existing list to add these contacts to (optional)
 my $encoding_name = 'utf-8'; # string | In what encoding the file is uploaded
-my $file = dirname(__FILE__) . '/files/contacts.csv'; # string | Path to the CSV, sent as the multipart "file" field
+my $file = dirname(__FILE__) . '/files/contacts.csv'; # string | Path to the CSV, sent as the raw request body
+
+open my $fh, '<:raw', $file or die "Cannot read $file: $!\n";
+my $body = do { local $/; <$fh> };
+close $fh;
 
 eval {
-    $api_instance->contacts_import_post(list_name => $list_name, encoding_name => $encoding_name, file => $file);
+    $api_instance->contacts_import_post(body => $body, content_disposition => 'attachment; filename="contacts.csv"', list_name => $list_name, encoding_name => $encoding_name);
     print Dumper('Contacts uploaded');
 };
 if ($@) {
